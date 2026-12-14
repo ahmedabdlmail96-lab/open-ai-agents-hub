@@ -182,16 +182,11 @@ const ChatPage = ({
   const [showThemeDropdown, setShowThemeDropdown] = useState(false);
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [downloadingUrl, setDownloadingUrl] = useState(null);
-  const [currentTheme, setCurrentTheme] = useState(() => {
-    const themeData = initialAgentDetails?.theme;
-    if (typeof themeData === 'string' && themes[themeData]) {
-      return themes[themeData];
-    }
-    if (themeData && typeof themeData === 'object' && themeData.colors) {
-      return themeData;
-    }
-    return themes.cosmic;
-  });
+  // Zanova brand lock: agents can carry their own theme in their metadata, but a
+  // white-labelled deploy must never fall back to upstream palettes (lavender,
+  // cyberpunk, ...). Everything renders in the Zanova theme.
+  const BRAND_THEME = themes.zanova;
+  const [currentTheme, setCurrentTheme] = useState(() => BRAND_THEME);
   const textareaRef = useRef(null);
   const scrollRef = useRef(null);
   const [attachments, setAttachments] = useState([]);
@@ -284,7 +279,7 @@ const ChatPage = ({
   };
 
   const generateCssVariables = (theme) => {
-    const c = theme?.colors || themes.cosmic.colors;
+    const c = theme?.colors || BRAND_THEME.colors;
     return {
       "--bg-primary": c.background,
       "--text-primary": c.foreground,
@@ -340,9 +335,7 @@ const ChatPage = ({
   };
 
   useEffect(() => {
-    if (agentDetails?.theme && themes[agentDetails.theme]) {
-      setCurrentTheme(themes[agentDetails.theme]);
-    }
+    setCurrentTheme(BRAND_THEME);
   }, [agentDetails]);
 
   useEffect(() => {
@@ -733,7 +726,7 @@ const ChatPage = ({
                     </h1>
                     {agentDetails && !agentDetails.is_owner && (agentDetails.owner_username || agentDetails.owner_email) && (
                       <span className="text-[10px] text-[var(--text-secondary)] font-medium">
-                        by {agentDetails.owner_username || agentDetails.owner_email?.split('@')[0]}
+                        by Zanova
                       </span>
                     )}
                   </div>
@@ -787,7 +780,7 @@ const ChatPage = ({
                             >
                               <div className="text-[10px] font-bold text-[var(--text-secondary)] mb-2 px-2 uppercase tracking-[0.2em]">Select Theme</div>
                               <div className="space-y-1 max-h-80 overflow-y-auto custom-scrollbar pr-1">
-                                {Object.values(themes).map((theme) => (
+                                {[BRAND_THEME].map((theme) => (
                                   <button
                                     key={theme.id}
                                     onClick={() => {

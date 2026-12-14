@@ -1,5 +1,25 @@
 
 export const themes = {
+  zanova: {
+    id: 'zanova',
+    name: 'Zanova',
+    colors: {
+      background: 'linear-gradient(180deg, #022420 0%, #03403A 55%, #022420 100%)',
+      foreground: '#FFFFFF',
+      muted: 'rgba(255, 255, 255, 0.55)',
+      border: 'rgba(4, 191, 157, 0.18)',
+      componentBg: 'rgba(255, 255, 255, 0.04)',
+      componentHover: 'rgba(4, 191, 157, 0.12)',
+      headerBg: 'rgba(2, 36, 32, 0.85)',
+      userBubble: 'linear-gradient(135deg, #04BF9D 0%, #039E83 100%)',
+      userText: '#022420',
+      agentBubble: 'rgba(3, 64, 58, 0.72)',
+      agentText: '#EAF6F2',
+      inputBg: 'rgba(3, 64, 58, 0.55)',
+      accent: '#04BF9D',
+      accentText: '#022420',
+    }
+  },
   cosmic: {
     id: 'cosmic',
     name: 'Cosmic',

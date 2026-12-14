@@ -33,9 +33,9 @@ export const themes = {
       headerBg: 'rgba(0, 0, 0, 0.8)',
       userBubble: '#262626',
       userText: '#ffffff',
-      agentBubble: '#0a0a0a',
+      agentBubble: '#03403A',
       agentText: '#d4d4d4',
-      inputBg: '#0a0a0a',
+      inputBg: '#03403A',
       accent: '#ffffff',
       accentText: '#000000',
     }
@@ -64,7 +64,7 @@ export const themes = {
     id: 'cyberpunk',
     name: 'Cyberpunk',
     colors: {
-      background: 'linear-gradient(45deg, #050505 0%, #12031c 100%)',
+      background: 'linear-gradient(45deg, #022420 0%, #12031c 100%)',
       foreground: '#00ff41',
       muted: '#d300c5',
       border: '#00ff41',
@@ -75,7 +75,7 @@ export const themes = {
       userText: '#ffffff',
       agentBubble: '#000000',
       agentText: '#00ff41',
-      inputBg: '#050505',
+      inputBg: '#022420',
       accent: '#d300c5',
       accentText: '#ffffff',
     }
@@ -226,7 +226,7 @@ export const themes = {
     colors: {
       background: '#1a0b2e',
       foreground: '#e9d5ff',
-      muted: '#a855f7',
+      muted: '#F2CA99',
       border: '#4c1d95',
       componentBg: '#2e1065',
       componentHover: '#4c1d95',
